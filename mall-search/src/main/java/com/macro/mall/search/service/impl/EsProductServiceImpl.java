@@ -157,7 +157,7 @@ public class EsProductServiceImpl implements EsProductService {
         }else{
             //按相关度
             nativeSearchQueryBuilder.withSorts(SortBuilders.scoreSort().order(SortOrder.DESC));
-        }
+        }// bug sort not in 1234时进行了两次分数排序
         nativeSearchQueryBuilder.withSorts(SortBuilders.scoreSort().order(SortOrder.DESC));
         NativeSearchQuery searchQuery = nativeSearchQueryBuilder.build();
         LOGGER.info("DSL:{}", searchQuery.getQuery().toString());
@@ -235,6 +235,7 @@ public class EsProductServiceImpl implements EsProductService {
                                 .field("attrValueList.productAttributeId")
                                 .subAggregation(AggregationBuilders.terms("attrValues")
                                         .field("attrValueList.value"))
+                                //???为什么最后要根据属性名称聚合，一个id只对应一个name，根据name聚合时会聚合id桶中的全部product
                                 .subAggregation(AggregationBuilders.terms("attrNames")
                                         .field("attrValueList.name"))));
         builder.withAggregations(aggregationBuilder);

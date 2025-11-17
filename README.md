@@ -186,6 +186,17 @@ mall
 - 克隆`mall-admin-web`项目，并导入到IDEA中完成编译：[前端项目地址](https://github.com/macrozheng/mall-admin-web);
 - `mall-admin-web`项目的安装及部署请参考：[mall项目前端发环境搭建](https://www.macrozheng.com/mall/start/mall_deploy_web.html) 。
 
+> 项目启动
+- mysql启动
+- cd C:\software\elasticsearch\elasticsearch-7.17.3\bin
+- .\elasticsearch.bat
+- cd C:\software\logstash-7.17.3-windows-x86_64\logstash-7.17.3\bin
+- ./logstash -f logstash.conf
+- cd C:\software\kibana-7.17.3-windows-x86_64\kibana-7.17.3-windows-x86_64\bin
+- ./kibana.bat
+- cd C:\software\miniio\data
+- ..\minio.exe server C:\software\miniio\data --console-address ":9001"
+
 > Docker环境部署
 
 - 使用虚拟机安装CentOS7.6请参考：[虚拟机安装及使用Linux，看这一篇就够了](https://www.macrozheng.com/mall/deploy/linux_install.html);

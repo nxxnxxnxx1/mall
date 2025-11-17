@@ -31,6 +31,7 @@ public class DynamicAccessDecisionManager implements AccessDecisionManager {
             String needAuthority = configAttribute.getAttribute();
             for (GrantedAuthority grantedAuthority : authentication.getAuthorities()) {
                 if (needAuthority.trim().equals(grantedAuthority.getAuthority())) {
+//                    ???用户拥有一个资源权限时就允许访问，为什么拥有所需要的全部资源权限时才允许访问
                     return;
                 }
             }

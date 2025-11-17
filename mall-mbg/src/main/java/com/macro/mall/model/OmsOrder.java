@@ -39,7 +39,7 @@ public class OmsOrder implements Serializable {
 
     @ApiModelProperty(value = "优惠券抵扣金额")
     private BigDecimal couponAmount;
-
+// ???管理员后台调整订单是怎么做的
     @ApiModelProperty(value = "管理员后台调整订单使用的折扣金额")
     private BigDecimal discountAmount;
 

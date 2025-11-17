@@ -14,6 +14,7 @@ import java.util.concurrent.TimeUnit;
  * Created by macro on 2020/3/3.
  */
 public class RedisServiceImpl implements RedisService {
+//  ???没有将 RedisTemplate声明为Bean，是怎么注入的
     @Autowired
     private RedisTemplate<String, Object> redisTemplate;
 

@@ -61,6 +61,7 @@ public class OmsPortalOrderController {
         return CommonResult.success(null);
     }
 
+//   ???这个接口是用来用户自动取消订单的吗，是的话应该是立即取消订单，而不是和自动取消订单一样延迟2小时吧
     @ApiOperation("取消单个超时订单")
     @RequestMapping(value = "/cancelOrder", method = RequestMethod.POST)
     @ResponseBody
